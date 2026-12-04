@@ -32,4 +32,4 @@ Mika 以 [Apache License 2.0](../LICENSE) 发布，版权声明见 [NOTICE](../N
 - **Google ML Kit 离线文字识别 SDK**：APK 内置 `com.google.mlkit:text-recognition` 与 `text-recognition-chinese`（16.0.1），受 [Google ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) 约束（非开源协议）。识别在设备本地执行，但 SDK 会向 Google 收集设备型号、处理耗时等统计数据，商用发布需在隐私政策中披露。
 - **SenseVoice Small 离线语音包**：用户按需下载的 `sensevoice-small-int8` 采用 `FunASR Model License 1.1`（条款含「仅作参考和学习使用」及单方修订约定）。商用场景建议优先选用同清单中 Apache-2.0 的 `Dolphin Base` 或 MIT 的 `Whisper`，或另行取得商业授权。
 - **微信通道（WechatApi）**：该可选通道默认对接非官方第三方接入地址（`ilinkai.weixin.qq.com`），启用存在平台协议与账号受限风险，请按业务合规要求自行评估。
-- **GPL/LGPL 沙箱对应源码**：本分支保留本地 Linux 沙箱功能，每次正式发版可通过 `tools/sandbox/build-gpl-sources.sh` 或 GitHub Actions（`gpl-sources.yml`）生成 `gravy-<版本>-gpl-sources.tar.gz` 并随 Release 一并公开提供。
+- **GPL/LGPL 沙箱对应源码**：本分支保留本地 Linux 沙箱功能，每次正式发版可通过 `tools/sandbox/build-gpl-sources.sh` 生成 `gravy-<版本>-gpl-sources.tar.gz` 并随 Release 一并公开提供。
