@@ -1,3 +1,10 @@
+/*
+ * Originally from Mika (https://github.com/wangzan101/Mika), Copyright 2026 wangzan101,
+ * licensed under the Apache License, Version 2.0.
+ *
+ * Modifications for gravy (https://github.com/polkm09/gravy.phone):
+ * Rebranded application metadata/links and updated third-party compliance notices.
+ */
 package com.wangzan101.mika.chat.ui
 
 import android.content.Context
@@ -169,7 +176,7 @@ private fun renderIcon(d: android.graphics.drawable.Drawable): Bitmap {
 }
 
 /** Mika 自己(以及开发版、测试版)不进星云,中间已经是它了。 */
-private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || pkg.startsWith("com.wangzan101.mika")
+private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || pkg.startsWith("com.polkm09.gravyphone") || pkg.startsWith("com.wangzan101.mika")
 
 /** 网站标志画成一块深色底的方图标,和 App 图标一起放进星云。 */
 private fun siteTile(context: Context, res: Int): ImageBitmap = icons.getOrPut("site:$res") {

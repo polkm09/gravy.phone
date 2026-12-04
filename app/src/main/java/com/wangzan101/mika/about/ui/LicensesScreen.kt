@@ -1,3 +1,10 @@
+/*
+ * Originally from Mika (https://github.com/wangzan101/Mika), Copyright 2026 wangzan101,
+ * licensed under the Apache License, Version 2.0.
+ *
+ * Modifications for gravy (https://github.com/polkm09/gravy.phone):
+ * Updated third-party notices, GPL/LGPL source offer, and commercial risk disclosures.
+ */
 package com.wangzan101.mika.about.ui
 
 import com.wangzan101.mika.R
@@ -33,13 +40,13 @@ object Licenses {
     data class Entry(val name: String, val license: String, val note: String)
 
     const val GPL_SOURCE_OFFER =
-        "PRoot(GPL-2.0-or-later)与 talloc(LGPL-3.0-or-later)以独立程序的形式随 Mika 安装包发布,Mika 不链接它们。" +
-            "它们的完整源码、Mika 打的补丁和编译脚本随每个版本放在 Mika 的发布页,文件名 mika-<版本>-gpl-sources.tar.gz;" +
-            "源码仓库的 tools/sandbox/ 里也有源码地址、校验值、补丁与编译脚本,可以自己重新编译。"
+        "PRoot(GPL-2.0-or-later)与 talloc(LGPL-3.0-or-later)以独立程序的形式随 gravy 安装包发布,gravy 不链接它们。" +
+            "它们的完整源码、全部 4 个补丁和编译脚本随每个版本放在发布页(https://github.com/polkm09/gravy.phone/releases),文件名 gravy-<版本>-gpl-sources.tar.gz;" +
+            "源码仓库的 tools/sandbox/ 里也有源码地址、校验值、补丁与编译脚本(build-gpl-sources.sh),可以自己重新编译。"
 
     const val RUNTIME_NOTE =
-        "运行 Python、Node 等程序用的系统随 Mika 安装包发布,来自 Alpine Linux 3.22,下面逐个列出其中的软件包与许可证。" +
-            "其中 GPL、LGPL、MPL 软件包的源码(Alpine 的构建配方与上游源码)同样放在 mika-<版本>-gpl-sources.tar.gz 里。"
+        "运行 Python、Node 等程序用的系统随 gravy 安装包发布,来自 Alpine Linux 3.22,下面逐个列出其中的软件包与许可证。" +
+            "其中 GPL、LGPL、MPL 软件包(含 fpdf2)的源码同样放在 gravy-<版本>-gpl-sources.tar.gz 里。"
 
     /** 自带运行环境里的软件包(assets/runtime/packages.json,由 tools/sandbox/build-runtime.py 生成)。 */
     fun runtimePackages(json: String): List<Entry> =
@@ -50,8 +57,8 @@ object Licenses {
         }
 
     val ENTRIES = listOf(
-        Entry("Mika", "Apache-2.0", "Mika 本身,包括运行环境的启动器、其中的 mika 命令与技能脚本。许可证全文见本页顶上。"),
-        Entry("PRoot", "GPL-2.0-or-later", "运行 Python、Node 等程序用的环境,版本 5.4.0,打了一个补丁(PRoot 退出时结束所有子进程)。$GPL_SOURCE_OFFER"),
+        Entry("Mika", "Apache-2.0", "gravy 基于开源项目 Mika(Copyright 2026 wangzan101, Apache-2.0)衍生开发,保留上游许可证与 NOTICE 声明。许可证全文见本页顶上。"),
+        Entry("PRoot", "GPL-2.0-or-later", "运行 Python、Node 等程序用的环境,版本 5.4.0,包含 4 个补丁(exitkill、seccomp-trap-enosys、arm64-new-path-syscalls、link2symlink-fstat-nonfile)。$GPL_SOURCE_OFFER"),
         Entry("talloc", "LGPL-3.0-or-later", "版本 2.4.3,未修改,静态链接进 PRoot 程序。可用 tools/sandbox/ 的源码与脚本重新链接。"),
         Entry("Apache Commons Compress", "Apache-2.0", "首次启动时解包自带的运行环境。Copyright 2002-2025 The Apache Software Foundation."),
         Entry("Apache Commons Codec", "Apache-2.0", "Apache Commons Compress 的依赖。Copyright 2002-2025 The Apache Software Foundation."),
@@ -59,7 +66,7 @@ object Licenses {
         Entry("Apache Commons Lang", "Apache-2.0", "Apache Commons Compress 的依赖。Copyright 2001-2025 The Apache Software Foundation."),
         Entry("SnakeYAML Engine", "Apache-2.0", "版本 2.10,导入别家技能时解析 SKILL.md 头部的 YAML。https://bitbucket.org/snakeyaml/snakeyaml-engine"),
         Entry("Kotlin 标准库", "Apache-2.0", "kotlin-stdlib 2.1.20 等,以及 JetBrains annotations 23.0.0。https://kotlinlang.org/"),
-        Entry("kotlinx.coroutines", "Apache-2.0", "版本 1.9.0。https://github.com/Kotlin/kotlinx.coroutines"),
+        Entry("kotlinx.coroutines", "Apache-2.0", "版本 1.10.2。https://github.com/Kotlin/kotlinx.coroutines"),
         Entry("kotlinx.serialization", "Apache-2.0", "版本 1.7.3。https://github.com/Kotlin/kotlinx.serialization"),
         Entry("OpenTelemetry", "Apache-2.0", "详细 Trace 的 OTLP 消息定义。 https://opentelemetry.io/"),
         Entry("Protocol Buffers", "BSD-3-Clause", "详细 Trace 的 Protobuf 编码。 https://protobuf.dev/"),
@@ -79,10 +86,13 @@ object Licenses {
         Entry("MCP 服务品牌 logo 补充集（mcp/mcp-logos.json）", "MIT", "Lobe Icons 版本 1.106.0,补上前一项没有的 AI/搜索服务单色标志。Copyright (c) 2023 LobeHub. https://github.com/lobehub/lobe-icons"),
         Entry("sherpa-onnx", "Apache-2.0", "版本 2.0.3(静态链接 ONNX Runtime 的 AAR,只带 arm64-v8a),本机离线语音识别。https://github.com/k2-fsa/sherpa-onnx"),
         Entry("ONNX Runtime", "MIT", "由 sherpa-onnx 静态链接,离线识别的推理引擎。Copyright (c) Microsoft Corporation. https://github.com/microsoft/onnxruntime"),
-        Entry("SenseVoice Small(离线识别语音包)", "FunASR Model License 1.1", "不随安装包发布,下载语音包后存在手机上。FunAudioLLM(阿里巴巴集团通义实验室)。https://github.com/FunAudioLLM/SenseVoice"),
+        Entry("SenseVoice Small(离线识别语音包)", "FunASR Model License 1.1", "不随安装包发布,下载后存在手机上。FunAudioLLM(阿里巴巴通义实验室)。注意:协议含「仅作参考和学习使用」及单方修订条款,商用前请评估合规风险或改用 Dolphin Base(Apache-2.0)/Whisper(MIT)。https://github.com/FunAudioLLM/SenseVoice"),
         Entry("Dolphin Base(离线识别语音包)", "Apache-2.0", "不随安装包发布,下载语音包后存在手机上。Copyright 2025 DataoceanAI. https://github.com/DataoceanAI/Dolphin"),
         Entry("Whisper(离线识别语音包)", "MIT", "不随安装包发布,下载语音包后存在手机上。Copyright (c) 2022 OpenAI. https://github.com/openai/whisper"),
         Entry("models.dev", "MIT", "内置的模型资料(上下文、看图、工具调用、思考)由它的数据生成。Copyright (c) 2025 models.dev. https://models.dev"),
+        Entry("Google ML Kit Text Recognition", "Google ML Kit Terms of Service", "版本 16.0.1(拉丁与中文识别,闭源专有 SDK)。识别在本地完成,但 SDK 会向 Google 上报设备与性能统计。https://developers.google.com/ml-kit/terms"),
+        Entry("fpdf2", "LGPL-3.0-only", "版本 2.9.0,内置于沙箱运行环境(不与主程序链接),源码随 gravy-<版本>-gpl-sources.tar.gz 分发。https://github.com/py-pdf/fpdf2"),
+        Entry("微信通道（WechatApi）服务说明", "第三方服务风险提示", "默认对接非微信官方商业通道(ilinkai.weixin.qq.com),商用启用前请自行评估平台条款与账号受限风险。"),
     )
 }
 
