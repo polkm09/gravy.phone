@@ -1,3 +1,10 @@
+/*
+ * Originally from Mika (https://github.com/wangzan101/Mika), Copyright 2026 wangzan101,
+ * licensed under the Apache License, Version 2.0.
+ *
+ * Modifications for gravy (https://github.com/polkm09/gravy.phone):
+ * Rebranded application metadata/links and updated third-party compliance notices.
+ */
 package com.wangzan101.mika.about.ui
 
 import com.wangzan101.mika.R
@@ -58,7 +65,7 @@ object AboutCopy {
 
     val DATA_NOTE: String get() = tr(R.string.about_data_note)
     val LICENSE_LINK: String get() = tr(R.string.about_license_link)
-    val AUTHOR: String get() = tr(R.string.about_author)
+    const val AUTHOR = "gravy · Based on Mika (Apache-2.0)"
     val LICENSE_TITLE: String get() = tr(R.string.about_license_title)
 
     val UPDATE_DOWNLOAD: String get() = tr(R.string.about_update_download)

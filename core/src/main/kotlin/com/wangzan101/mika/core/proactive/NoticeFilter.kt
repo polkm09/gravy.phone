@@ -1,3 +1,10 @@
+/*
+ * Originally from Mika (https://github.com/wangzan101/Mika), Copyright 2026 wangzan101,
+ * licensed under the Apache License, Version 2.0.
+ *
+ * Modifications for gravy (https://github.com/polkm09/gravy.phone):
+ * Rebranded application metadata/links and updated third-party compliance notices.
+ */
 package com.wangzan101.mika.core.proactive
 
 /** [NoticeFilter.decide] 的结论:留下,或者为什么丢掉。 */
@@ -35,7 +42,9 @@ object NoticeFilter {
     val DROPPED_CATEGORIES = setOf("progress", "transport", "service", "call", "alarm", "navigation", "stopwatch")
 
     /** Mika 自己的包:正式版、.dev、.dev.test 等等都算。 */
-    fun isSelf(packageName: String): Boolean = packageName.startsWith(SELF_PREFIX)
+    private val SELF_PREFIXES = listOf("com.polkm09.gravyphone", SELF_PREFIX)
+
+    fun isSelf(packageName: String): Boolean = SELF_PREFIXES.any { packageName.startsWith(it) }
 
     /** 只看包名的那一关;[blocked] 是「应用访问」里禁用的包名。 */
     fun decidePackage(packageName: String, whitelist: Set<String>, blocked: Set<String>): NoticeDecision = when {
