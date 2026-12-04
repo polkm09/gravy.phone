@@ -26,3 +26,10 @@
 Mika is released under the [Apache License 2.0](../LICENSE); see [NOTICE](../NOTICE) for the copyright notice.
 
 Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES.md](../licenses/THIRD_PARTY_NOTICES.md). In particular, the APK contains standalone executables `libproot.so` and `libproot_loader.so` built from PRoot (GPL-2.0-or-later, statically linked with talloc, LGPL-3.0-or-later); Mika only runs them as child processes. Source locations and checksums are in [`tools/sandbox/sources.lock`](../tools/sandbox/sources.lock), patches are in `tools/sandbox/patches/`, and they can be rebuilt with `tools/sandbox/build-native.sh`. The sandbox runtime (a minimal Alpine Linux 3.22 root filesystem and packages) ships with the APK, and the matching source packages are attached to each release; see [`tools/sandbox/README.md`](../tools/sandbox/README.md) for how.
+
+## Additional Commercial & Third-Party Component Notices
+
+- **Google ML Kit Text Recognition SDK**: The APK bundles `com.google.mlkit:text-recognition` and `text-recognition-chinese` (16.0.1), governed by the proprietary [Google ML Kit Terms of Service](https://developers.google.com/ml-kit/terms). Recognition runs on-device, but the SDK collects usage/performance telemetry as described in Google's Android data disclosure; disclose this in your privacy policy for commercial releases.
+- **SenseVoice Small Offline Voice Pack**: The optional `sensevoice-small-int8` pack is licensed under `FunASR Model License 1.1`, which includes "for reference and learning purposes only" and unilateral revision language. For commercial distribution, evaluate compliance or prefer `Dolphin Base` (Apache-2.0) or `Whisper` (MIT).
+- **WeChat Channel (`WechatApi`)**: This optional integration connects to an unofficial third-party endpoint (`ilinkai.weixin.qq.com`) and carries platform ToS and account-restriction risks.
+- **GPL/LGPL Sandbox Corresponding Source**: Because the local Linux sandbox is retained, every public/commercial release must publish `gravy-<version>-gpl-sources.tar.gz` using `tools/sandbox/build-gpl-sources.sh` or `.github/workflows/gpl-sources.yml`.

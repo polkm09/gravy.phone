@@ -26,3 +26,10 @@
 Mika 以 [Apache License 2.0](../LICENSE) 发布，版权声明见 [NOTICE](../NOTICE)。
 
 第三方组件保留各自的许可证，见 [THIRD_PARTY_NOTICES.md](../licenses/THIRD_PARTY_NOTICES.md)。其中：APK 里带有 PRoot（GPL-2.0-or-later，静态链接 talloc，LGPL-3.0-or-later）编译成的独立可执行程序 `libproot.so`、`libproot_loader.so`，Mika 只以子进程方式运行它们；源码地址与校验值在 [`tools/sandbox/sources.lock`](../tools/sandbox/sources.lock)，补丁在 `tools/sandbox/patches/`，可以用 `tools/sandbox/build-native.sh` 重新编译。沙箱的运行环境（Alpine Linux 3.22 的最小根文件系统和软件包）随 APK 发布，发布时附带对应源码包，做法见 [`tools/sandbox/README.md`](../tools/sandbox/README.md)。
+
+## 商用与第三方组件风险补充说明
+
+- **Google ML Kit 离线文字识别 SDK**：APK 内置 `com.google.mlkit:text-recognition` 与 `text-recognition-chinese`（16.0.1），受 [Google ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) 约束（非开源协议）。识别在设备本地执行，但 SDK 会向 Google 收集设备型号、处理耗时等统计数据，商用发布需在隐私政策中披露。
+- **SenseVoice Small 离线语音包**：用户按需下载的 `sensevoice-small-int8` 采用 `FunASR Model License 1.1`（条款含「仅作参考和学习使用」及单方修订约定）。商用场景建议优先选用同清单中 Apache-2.0 的 `Dolphin Base` 或 MIT 的 `Whisper`，或另行取得商业授权。
+- **微信通道（WechatApi）**：该可选通道默认对接非官方第三方接入地址（`ilinkai.weixin.qq.com`），启用存在平台协议与账号受限风险，请按业务合规要求自行评估。
+- **GPL/LGPL 沙箱对应源码**：本分支保留本地 Linux 沙箱功能，每次正式发版可通过 `tools/sandbox/build-gpl-sources.sh` 或 GitHub Actions（`gpl-sources.yml`）生成 `gravy-<版本>-gpl-sources.tar.gz` 并随 Release 一并公开提供。

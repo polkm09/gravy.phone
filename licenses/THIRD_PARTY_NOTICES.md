@@ -130,7 +130,7 @@ The Apache Software Foundation (https://www.apache.org/).
 ## kotlinx.coroutines
 
 - Project: https://github.com/Kotlin/kotlinx.coroutines
-- Artifacts: `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0`、`kotlinx-coroutines-core-jvm:1.9.0`、`kotlinx-coroutines-android:1.9.0`
+- Artifacts: `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2`、`kotlinx-coroutines-core-jvm:1.10.2`、`kotlinx-coroutines-android:1.10.2`
 - License: Apache-2.0(依据各自 POM)
 - Usage: 以库的形式依赖,打进 APK。
 
@@ -353,16 +353,16 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ```
 
 ## sherpa-onnx
@@ -391,23 +391,23 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ```
 
 ## SenseVoice Small(离线识别语音包)
 
 - Project: https://github.com/FunAudioLLM/SenseVoice(FunAudioLLM,阿里巴巴集团通义实验室);ONNX 转换:k2-fsa/sherpa-onnx
 - License: FunASR Model License 1.1(FunASR 模型开源协议 1.1);Copyright (C) 2023-2028 Alibaba Group
-- Usage: 不随 APK 发布;用户在设置里选择下载 `sensevoice-small-int8` 语音包后,模型文件和这份许可证一起存到手机上,用于本机离线识别。模型名称和出处按协议 2.2 保留。
+- Usage: 不随 APK 发布;用户在设置里选择下载 `sensevoice-small-int8` 语音包后,模型文件和这份许可证一起存到手机上,用于本机离线识别。模型名称和出处按协议 2.2 保留。注意：FunASR Model License 1.1 第 3 条写明「仅作为参考和学习使用」，且第 4.2 条含自动终止许可条款、第 6 条允许许可方单方修订；商用场景请先评估合规风险或联系阿里巴巴获取书面商业授权，亦可改用下方 Apache-2.0 的 Dolphin Base 或 MIT 的 Whisper。
 
 ```
 FunASR Model Open Source License Agreement
@@ -543,16 +543,16 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ```
 
 ## models.dev
@@ -574,14 +574,33 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ```
+
+## Google ML Kit Text Recognition
+
+- Project: https://developers.google.com/ml-kit/vision/text-recognition/v2/android
+- Artifacts: `com.google.mlkit:text-recognition:16.0.1`、`com.google.mlkit:text-recognition-chinese:16.0.1`
+- License: Google ML Kit Terms of Service（闭源专有 SDK，非 Apache-2.0；条款见 https://developers.google.com/ml-kit/terms ）
+- Data Disclosure: 离线识别在设备本地完成，截图与识别文本不会上传至 Google；但该 SDK 会按 Google Android SDK 数据披露说明（https://developers.google.com/ml-kit/android-data-disclosure ）向 Google 收集并上报设备型号、应用版本、处理耗时等统计信息。商用发布时需在隐私政策与第三方 SDK 清单中如实披露。
+
+## fpdf2
+
+- Project: https://github.com/py-pdf/fpdf2
+- Version: 2.9.0（随内置运行环境 `app/src/main/assets/runtime/rootfs.tar.xz` 打包，记录在 `tools/sandbox/runtime/pip-requires.lock`）
+- License: LGPL-3.0-only，全文见 `licenses/LGPL-3.0.txt` 与 `licenses/GPL-3.0.txt`
+- Usage: 在独立子进程沙箱内供 Python 脚本生成 PDF，gravy 主程序不链接它；对应源码包随每个版本放进 `gravy-<版本>-gpl-sources.tar.gz`（由 `tools/sandbox/runtime-sources.py` 收集）。
+
+## 微信通道（WechatApi）服务说明
+
+- Endpoint: `https://ilinkai.weixin.qq.com`（见 `core/src/main/kotlin/com/wangzan101/mika/core/cap/wechat/WechatApi.kt`）
+- Notice: 该功能对接第三方/非微信官方开放平台商业接口，不构成微信官方授权接入。在商业环境启用该通道存在违反平台用户协议、接口变动或账号受限风险，请按实际合规要求审慎开启或替换为企业微信官方 API。
